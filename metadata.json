@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Grand",
+  "description": "A realistic 88-key 3D grand piano powered by Tone.js and Salamander Grand Piano samples, featuring three working pedals, five instrument modes, Learn mode, recording, metronome, and MIDI support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #120e0b;
+    color: #f3ece2;
+    overflow-x: hidden;
+  }
+}
+
+/* Seamless glossy ebony-walnut lacquered grand piano wood grain */
+.piano-wood-gloss {
+  background-color: #1a100b;
+  background-image:
+    linear-gradient(
+      115deg,
+      rgba(255, 240, 215, 0.11) 0%,
+      rgba(255, 240, 215, 0.02) 24%,
+      rgba(0, 0, 0, 0) 42%,
+      rgba(255, 224, 180, 0.06) 56%,
+      rgba(0, 0, 0, 0.22) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(48, 25, 14, 0.42) 0px,
+      rgba(24, 12, 7, 0.5) 3px,
+      rgba(64, 34, 18, 0.28) 7px,
+      rgba(18, 9, 6, 0.58) 12px
+    ),
+    linear-gradient(180deg, #2b180e 0%, #170d08 55%, #0e0704 100%);
+}
+
+.piano-wood-dark {
+  background-color: #120b07;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 232, 198, 0.09) 0%,
+      rgba(0, 0, 0, 0) 14%,
+      rgba(0, 0, 0, 0.48) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(38, 20, 11, 0.36) 0px,
+      rgba(14, 7, 4, 0.52) 4px,
+      rgba(50, 26, 14, 0.22) 9px,
+      rgba(10, 5, 3, 0.6) 15px
+    ),
+    linear-gradient(180deg, #1d110a 0%, #0f0805 100%);
+}
+
+.piano-lacquer-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 244, 224, 0.16) 0%,
+    rgba(255, 244, 224, 0.04) 22%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+}
+
+/* Plush crimson wool felt strip running behind the keys */
+.piano-felt-strip {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 190, 190, 0.06) 0px,
+      rgba(0, 0, 0, 0.12) 2px,
+      rgba(140, 20, 32, 0.14) 4px
+    ),
+    linear-gradient(
+      180deg,
+      #3d090f 0%,
+      #7c1420 28%,
+      #a11d2c 54%,
+      #6a0f19 88%,
+      #2d0509 100%
+    );
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.72),
+    0 2px 4px rgba(0, 0, 0, 0.58);
+}
+
+/* Ivory white key styling with 3D front lip */
+.piano-key-white {
+  background: linear-gradient(
+    180deg,
+    #d8d2c6 0%,
+    #f1ece2 8%,
+    #fbf8f2 32%,
+    #ffffff 74%,
+    #efe9de 93%,
+    #d9d0c0 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px 0 0 rgba(130, 118, 102, 0.28),
+    inset 1px 0 0 rgba(255, 255, 255, 0.7),
+    0 4px 0 #c9bfb0,
+    0 6px 8px rgba(0, 0, 0, 0.48);
+  transform-origin: top center;
+  transform: perspective(600px) rotateX(0deg) translateY(0);
+  transition: transform 65ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 65ms ease, background 65ms ease;
+}
+
+.piano-key-white:hover:not(.is-pressed) {
+  background: linear-gradient(
+    180deg,
+    #dfd9cd 0%,
+    #f7f3eb 10%,
+    #fffdf9 40%,
+    #ffffff 80%,
+    #f1ebe0 100%
+  );
+}
+
+.piano-key-white.is-pressed {
+  background: linear-gradient(
+    180deg,
+    #c7bfae 0%,
+    #dfd8ca 18%,
+    #eee8dc 70%,
+    #dfd6c6 100%
+  );
+  box-shadow:
+    inset 0 3px 6px rgba(40, 26, 12, 0.26),
+    inset 3px 0 4px rgba(0, 0, 0, 0.08),
+    inset -3px 0 4px rgba(0, 0, 0, 0.08),
+    0 1px 0 #a99f90,
+    0 2px 3px rgba(0, 0, 0, 0.42);
+  transform: perspective(600px) rotateX(-2.2deg) translateY(3px);
+}
+
+.piano-key-white.is-learn-target:not(.is-pressed) {
+  background: linear-gradient(
+    180deg,
+    #e5cc8e 0%,
+    #f8e4a8 32%,
+    #fff0c2 78%,
+    #e7c36a 100%
+  );
+  box-shadow:
+    inset 0 0 0 1.5px rgba(201, 142, 34, 0.85),
+    0 4px 0 #b8913b,
+    0 6px 12px rgba(217, 161, 52, 0.45);
+}
+
+.piano-key-white.is-sustained:not(.is-pressed):not(.is-learn-target) {
+  background: linear-gradient(
+    180deg,
+    #d2cbbd 0%,
+    #ebe3d4 35%,
+    #f7efe0 80%,
+    #dfd4be 100%
+  );
+}
+
+/* Ebony black key with tapered glossy crown and beveled front slope */
+.piano-key-black {
+  background: linear-gradient(
+    180deg,
+    #1c1917 0%,
+    #2f2a26 10%,
+    #1a1715 48%,
+    #100e0d 82%,
+    #2b2622 92%,
+    #0b0908 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 2px 0 2px rgba(255, 255, 255, 0.08),
+    inset -2px 0 2px rgba(0, 0, 0, 0.72),
+    0 5px 0 #090807,
+    0 8px 11px rgba(0, 0, 0, 0.65);
+  transform-origin: top center;
+  transform: perspective(500px) rotateX(0deg) translateY(0);
+  transition: transform 60ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 60ms ease, background 60ms ease;
+}
+
+.piano-key-black::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 6%;
+  height: 76%;
+  border-radius: 1px 1px 2px 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.piano-key-black.is-pressed {
+  background: linear-gradient(
+    180deg,
+    #0d0b0a 0%,
+    #1e1b18 22%,
+    #12100f 85%,
+    #080706 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.8),
+    inset 1px 0 1px rgba(255, 255, 255, 0.06),
+    0 1.5px 0 #060505,
+    0 3px 4px rgba(0, 0, 0, 0.58);
+  transform: perspective(500px) rotateX(-2.6deg) translateY(3px);
+}
+
+.piano-key-black.is-learn-target:not(.is-pressed) {
+  background: linear-gradient(
+    180deg,
+    #704f15 0%,
+    #b58325 32%,
+    #855d17 82%,
+    #4c340b 100%
+  );
+  box-shadow:
+    inset 0 0 0 1.5px rgba(252, 211, 114, 0.9),
+    0 5px 0 #3f2b09,
+    0 8px 14px rgba(232, 178, 66, 0.52);
+}
+
+/* Polished brass hardware & pedals */
+.brass-pedal {
+  background: linear-gradient(
+    180deg,
+    #f3df9e 0%,
+    #d4b05c 24%,
+    #9e7a2f 56%,
+    #cfa954 84%,
+    #735519 100%
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 250, 224, 0.72),
+    inset 0 -2px 3px rgba(56, 38, 8, 0.65),
+    0 8px 12px rgba(0, 0, 0, 0.62);
+  transform-origin: top center;
+  transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 90ms ease, filter 90ms ease;
+}
+
+.brass-pedal.is-pressed {
+  transform: perspective(360px) rotateX(-22deg) translateY(5px);
+  filter: brightness(0.86);
+  box-shadow:
+    inset 0 2px 3px rgba(48, 32, 6, 0.75),
+    0 2px 5px rgba(0, 0, 0, 0.56);
+}
+
+.brass-rod {
+  background: linear-gradient(90deg, #6d5019 0%, #e4cb81 36%, #b28d3b 68%, #583f12 100%);
+}
+
+.brass-trim {
+  background: linear-gradient(90deg, #7e5f23 0%, #e5cb84 22%, #c9a252 52%, #f0daa0 78%, #7d5d21 100%);
+}
+
+/* Refined custom scrollbar for mobile keyboard scrolling */
+.piano-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.piano-scroll::-webkit-scrollbar-track {
+  background: #140e0a;
+  border-radius: 9999px;
+}
+
+.piano-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #6d5324, #b08b43, #6d5324);
+  border-radius: 9999px;
+  border: 2px solid #140e0a;
+}
+
+.piano-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #8b6a2f, #cfa757, #8b6a2f);
+}
+
+/* Gold pulse halo for Learn Mode target key indicator */
+@keyframes keyGuidePulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.18);
+  }
+}
+
+.key-guide-dot {
+  animation: keyGuidePulse 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key-guide-dot {
+    animation: none;
+  }
+  .piano-key-white,
+  .piano-key-black,
+  .brass-pedal {
+    transition: none;
+  }
+}
